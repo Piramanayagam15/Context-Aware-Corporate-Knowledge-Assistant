@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context-Aware Corporate Knowledge Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="app-header__titles">
+      <h1 class="app-title">Context-Aware Corporate Knowledge Assistant</h1>
+      <p class="app-subtitle">
+        Ask policy, HR, IT, finance, and general workplace questions with
+        context-aware suggestions.
+      </p>
+    </div>
+  </header>
+
+  <main class="app-main" role="main">
+    <aside class="app-sidebar" aria-label="Knowledge categories">
+      <nav class="sidebar-section" aria-label="Filter by category">
+        <h2 class="sidebar-title">Categories</h2>
+        <div class="chip-group" role="list">
+          <button type="button" class="chip chip--filter chip--active" data-category="all">
+            All
+          </button>
+          <button type="button" class="chip chip--filter" data-category="HR">
+            HR
+          </button>
+          <button type="button" class="chip chip--filter" data-category="IT">
+            IT
+          </button>
+          <button type="button" class="chip chip--filter" data-category="Finance">
+            Finance
+          </button>
+          <button type="button" class="chip chip--filter" data-category="General">
+            General
+          </button>
+        </div>
+      </nav>
+
+      <section class="sidebar-section" aria-label="Recent topics">
+        <h2 class="sidebar-title">Recent topics</h2>
+        <ul class="recent-list" id="recent-topics-list">
+          <li class="recent-list__empty">No questions yet</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="app-content" aria-label="Question and answers">
+      <section class="card card--input" aria-label="Ask a question">
+        <div class="card-header">
+          <h2 class="card-title">Ask a question</h2>
+          <span class="loading-indicator" id="loading-indicator" aria-hidden="true">
+            Searching...
+          </span>
+        </div>
+        <div class="input-row">
+          <label class="sr-only" for="question-input">Ask a question</label>
+          <input id="question-input" type="text" class="text-input" placeholder="e.g. How do I apply for annual leave?"
+            autocomplete="off" />
+          <button id="ask-button" type="button" class="btn btn-primary">
+            Ask
+          </button>
+        </div>
+        <p class="input-hint">
+          Hint: Be as specific as you can. Your recent questions and selected
+          category help refine the answer.
+        </p>
+      </section>
+
+      <section class="card card--suggestions" aria-label="Suggested questions">
+        <div class="card-header">
+          <h2 class="card-title">Suggested questions</h2>
+        </div>
+        <div class="chip-group chip-group--suggestions" id="suggestions-container" aria-live="polite">
+          <!-- Suggestion chips rendered by app.js -->
+        </div>
+      </section>
+
+      <section class="card card--answer" aria-label="Answer" aria-live="polite">
+        <div class="card-header card-header--answer">
+          <h2 class="card-title">Answer</h2>
+          <div class="answer-meta">
+            <span class="badge badge--category" id="answer-category-badge"></span>
+            <span class="badge badge--confidence" id="answer-confidence-badge"></span>
+          </div>
+        </div>
+        <p class="answer-empty" id="answer-empty-text">
+          Ask a question to get started.
+        </p>
+        <p class="answer-text" id="answer-text" hidden></p>
+      </section>
+
+      <section class="card card--related" aria-label="Related answers" aria-live="polite">
+        <div class="card-header">
+          <h2 class="card-title">Related answers</h2>
+        </div>
+        <ul class="related-list" id="related-list">
+          <!-- Related answers rendered by app.js -->
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
